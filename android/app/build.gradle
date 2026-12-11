@@ -84,6 +84,13 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        externalNativeBuild {
+            cmake {
+                // RN 0.89 deprecates this call in generated Quick Base64 JNI code.
+                // Keep that dependency warning non-fatal until it regenerates for RN 0.89.
+                cppFlags "-Wno-error=deprecated-declarations"
+            }
+        }
     }
     signingConfigs {
         debug {
