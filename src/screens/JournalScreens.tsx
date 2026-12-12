@@ -13,15 +13,19 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useJournalStore, selectAverageRating } from '@/store/useJournalStore';
 import { usePersonalRecipesStore } from '@/store/usePersonalRecipesStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
+import type { JournalEntry } from '@/types/journal';
+import type { Recipe } from '@/types/recipe';
 
 type JournalListProps = NativeStackScreenProps<JournalStackParamList, 'JournalList'>;
 type JournalFormProps = NativeStackScreenProps<JournalStackParamList, 'JournalEntryForm'>;
 type JournalScannerProps = NativeStackScreenProps<JournalStackParamList, 'JournalScanner'>;
 type JournalDetailProps = NativeStackScreenProps<JournalStackParamList, 'JournalEntryDetail'>;
+const EMPTY_JOURNAL_ENTRIES: JournalEntry[] = [];
+const EMPTY_RECIPES: Recipe[] = [];
 
 export function JournalListScreen({ navigation }: JournalListProps) {
   const userId = useAuthStore((state) => state.currentUserId);
-  const entries = useJournalStore((state) => userId ? state.entriesByUser[userId] ?? [] : []);
+  const entries = useJournalStore((state) => userId ? state.entriesByUser[userId] ?? EMPTY_JOURNAL_ENTRIES : EMPTY_JOURNAL_ENTRIES);
   const averageRating = useJournalStore((state) => userId ? selectAverageRating(state, userId) : 0);
 
   return (
@@ -53,7 +57,7 @@ export function JournalEntryFormScreen({ navigation, route }: JournalFormProps) 
   const userId = useAuthStore((state) => state.currentUserId);
   const catalog = useRecipesStore((state) => state.catalog);
   const loadAll = useRecipesStore((state) => state.loadAll);
-  const personalRecipes = usePersonalRecipesStore((state) => userId ? state.recipesByUser[userId] ?? [] : []);
+  const personalRecipes = usePersonalRecipesStore((state) => userId ? state.recipesByUser[userId] ?? EMPTY_RECIPES : EMPTY_RECIPES);
   const addEntry = useJournalStore((state) => state.add);
   const recipes = useMemo(() => [...catalog, ...personalRecipes], [catalog, personalRecipes]);
   const [selectedRecipeId, setSelectedRecipeId] = useState(route.params?.recipeId ?? '');
@@ -173,7 +177,7 @@ export function JournalScannerScreen({ navigation }: JournalScannerProps) {
   const device = useCameraDevice('back');
   const isFocused = useIsFocused();
   const userId = useAuthStore((state) => state.currentUserId);
-  const personalRecipes = usePersonalRecipesStore((state) => userId ? state.recipesByUser[userId] ?? [] : []);
+  const personalRecipes = usePersonalRecipesStore((state) => userId ? state.recipesByUser[userId] ?? EMPTY_RECIPES : EMPTY_RECIPES);
   const [appIsActive, setAppIsActive] = useState(AppState.currentState === 'active');
   const scanInProgress = useRef(false);
 

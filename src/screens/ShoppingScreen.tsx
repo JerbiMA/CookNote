@@ -4,9 +4,11 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { getShoppingSummary, useShoppingStore } from '@/store/useShoppingStore';
 import type { ShoppingItem } from '@/types/shopping';
 
+const EMPTY_ITEMS: ShoppingItem[] = [];
+
 export function ShoppingScreen() {
   const userId = useAuthStore((state) => state.currentUserId);
-  const items = useShoppingStore((state) => userId === null ? [] : state.itemsByUser[userId] ?? []);
+  const items = useShoppingStore((state) => userId === null ? EMPTY_ITEMS : state.itemsByUser[userId] ?? EMPTY_ITEMS);
   const toggleItem = useShoppingStore((state) => state.toggleItem);
   const removeChecked = useShoppingStore((state) => state.removeChecked);
   const clear = useShoppingStore((state) => state.clear);

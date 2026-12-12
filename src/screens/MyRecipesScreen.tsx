@@ -9,16 +9,19 @@ import { useRecipesStore } from '@/store/useRecipesStore';
 import type { AppTabsParamList } from '@/navigation/types';
 import { usePersonalRecipesStore } from '@/store/usePersonalRecipesStore';
 import type { Category, Difficulty, Ingredient } from '@/types/recipe';
+import type { Recipe } from '@/types/recipe';
 
 type Props = BottomTabScreenProps<AppTabsParamList, 'MyRecipes'>;
 type Segment = 'favorites' | 'created';
+const EMPTY_RECIPE_IDS: string[] = [];
+const EMPTY_RECIPES: Recipe[] = [];
 
 export function MyRecipesScreen({ navigation }: Props) {
   const [segment, setSegment] = useState<Segment>('favorites');
   const userId = useAuthStore((state) => state.currentUserId);
-  const favoriteIds = useFavoritesStore((state) => userId ? state.idsByUser[userId] ?? [] : []);
+  const favoriteIds = useFavoritesStore((state) => userId ? state.idsByUser[userId] ?? EMPTY_RECIPE_IDS : EMPTY_RECIPE_IDS);
   const catalog = useRecipesStore((state) => state.catalog);
-  const personalRecipes = usePersonalRecipesStore((state) => userId ? state.recipesByUser[userId] ?? [] : []);
+  const personalRecipes = usePersonalRecipesStore((state) => userId ? state.recipesByUser[userId] ?? EMPTY_RECIPES : EMPTY_RECIPES);
   const saveRecipe = usePersonalRecipesStore((state) => state.save);
   const removeRecipe = usePersonalRecipesStore((state) => state.remove);
   const [editorOpen, setEditorOpen] = useState(false);

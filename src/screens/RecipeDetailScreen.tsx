@@ -15,7 +15,11 @@ export function RecipeDetailScreen({ route }: Props) {
   const toggleFavorite = useFavoritesStore((state) => state.toggle);
   const favorite = useFavoritesStore((state) => userId !== null && (state.idsByUser[userId] ?? []).includes(route.params.recipeId));
   const addRecipe = useShoppingStore((state) => state.addRecipe);
-  const recipe = useRecipesStore((state) => state.catalog.find((item) => item.id === route.params.recipeId));
+  const recipe = useRecipesStore((state) =>
+    state.catalog.find((item) => item.id === route.params.recipeId)
+      ?? state.recipes.find((item) => item.id === route.params.recipeId)
+      ?? (state.dailyRecipe?.id === route.params.recipeId ? state.dailyRecipe : null),
+  );
   const [servings, setServings] = useState(recipe?.servings ?? 2);
 
   if (!recipe) return <View style={styles.page}><Text>Recette introuvable.</Text></View>;
