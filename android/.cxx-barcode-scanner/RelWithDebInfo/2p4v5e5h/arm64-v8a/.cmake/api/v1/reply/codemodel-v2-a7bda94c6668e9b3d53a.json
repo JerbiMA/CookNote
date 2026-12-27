@@ -1,0 +1,60 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-RelWithDebInfo-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.9.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "RelWithDebInfo",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "VisionCameraBarcodeScanner",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "VisionCameraBarcodeScanner::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-VisionCameraBarcodeScanner-RelWithDebInfo-22c7daac5943d3973d64.json",
+					"name" : "VisionCameraBarcodeScanner",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/Mega Pc/Desktop/work/CookNote/android/.cxx-barcode-scanner/RelWithDebInfo/2p4v5e5h/arm64-v8a",
+		"source" : "C:/Users/Mega Pc/Desktop/work/CookNote/node_modules/react-native-vision-camera-barcode-scanner/android"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "prefabPath": "C:\\Users\\Mega Pc\\.gradle\\caches\\modules-2\\files-2.1\\com.google.prefab\\cli\\2.1.0\\aa32fec809c44fa531f01dcfb739b5b3304d3050\\cli-2.1.0-all.jar",
+  "packages": [
+    "C:\\Users\\Mega Pc\\.gradle\\caches\\9.4.1\\transforms\\c03f4660ce7c8aef090cd3ce8eb63a14\\transformed\\react-android-0.89.0-release\\prefab",
+    "C:\\Users\\Mega Pc\\Desktop\\work\\CookNote\\node_modules\\react-native-nitro-modules\\android\\build\\intermediates\\prefab_package\\release\\prefab",
+    "C:\\Users\\Mega Pc\\Desktop\\work\\CookNote\\node_modules\\react-native-vision-camera\\android\\build\\intermediates\\prefab_package\\release\\prefab",
+    "C:\\Users\\Mega Pc\\Desktop\\work\\CookNote\\node_modules\\react-native-nitro-image\\android\\build\\intermediates\\prefab_package\\release\\prefab",
+    "C:\\Users\\Mega Pc\\.gradle\\caches\\9.4.1\\transforms\\0d37482c98ed7cd8595dd12f961b0b05\\transformed\\fbjni-0.8.1\\prefab"
+  ]
+}

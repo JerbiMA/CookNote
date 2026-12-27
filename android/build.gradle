@@ -19,3 +19,14 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// Keep the barcode scanner's CMake intermediates under the Android project.
+// Its default module-local path is long enough to exceed Windows' object path limit.
+subprojects { subproject ->
+    if (subproject.name == "react-native-vision-camera-barcode-scanner") {
+        subproject.plugins.withId("com.android.library") {
+            subproject.android.externalNativeBuild.cmake.buildStagingDirectory =
+                rootProject.file(".cxx-barcode-scanner")
+        }
+    }
+}
