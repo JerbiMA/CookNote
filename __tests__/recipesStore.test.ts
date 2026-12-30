@@ -14,6 +14,8 @@ describe('useRecipesStore', () => {
       dailyRecipe: null,
       status: 'idle',
       error: null,
+      dailyStatus: 'idle',
+      dailyError: null,
       lastRequest: null,
     });
     useRecipesStore.getState().setSimulateErrors(false);
@@ -32,6 +34,23 @@ describe('useRecipesStore', () => {
 
     expect(useRecipesStore.getState().status).toBe('success');
     expect(useRecipesStore.getState().catalog).toHaveLength(40);
+  });
+
+  it('keeps catalog, search results, and the daily recipe when requests overlap', async () => {
+    const loadCatalog = useRecipesStore.getState().loadAll();
+    const search = useRecipesStore.getState().search('Pâtes au thon et citron');
+    const loadDaily = useRecipesStore.getState().loadRandom();
+    const allRequests = Promise.all([loadCatalog, search, loadDaily]);
+
+    await jest.advanceTimersByTimeAsync(800);
+    await allRequests;
+
+    const state = useRecipesStore.getState();
+    expect(state.catalog).toHaveLength(40);
+    expect(state.recipes.map((recipe) => recipe.id)).toEqual(['r-005']);
+    expect(state.dailyRecipe).not.toBeNull();
+    expect(state.status).toBe('success');
+    expect(state.dailyStatus).toBe('success');
   });
 
   it('keeps the error state and retries the last request', async () => {

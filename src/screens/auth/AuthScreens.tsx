@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import type { TextInputProps } from 'react-native';
+import { useTheme } from '@/theme/ThemeProvider';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -40,16 +41,20 @@ type AuthFieldProps = Pick<
 };
 
 function AuthField({ label, error, ...inputProps }: AuthFieldProps) {
+  const { colors } = useTheme();
   return (
     <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
       <TextInput
         {...inputProps}
-        style={[styles.input, error ? styles.inputError : undefined]}
-        placeholderTextColor="#829080"
+        style={[
+          styles.input,
+          { backgroundColor: colors.surface, borderColor: error ? colors.danger : colors.border, color: colors.text },
+        ]}
+        placeholderTextColor={colors.muted}
         autoCorrect={false}
       />
-      {error ? <Text style={styles.fieldError}>{error}</Text> : null}
+      {error ? <Text style={[styles.fieldError, { color: colors.danger }]}>{error}</Text> : null}
     </View>
   );
 }
@@ -63,6 +68,7 @@ function AuthButton({
   onPress: () => void;
   disabled: boolean;
 }) {
+  const { colors } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -70,6 +76,7 @@ function AuthButton({
       disabled={disabled}
       style={({ pressed }) => [
         styles.primaryButton,
+        { backgroundColor: colors.primary },
         disabled ? styles.buttonDisabled : undefined,
         pressed && !disabled ? styles.buttonPressed : undefined,
       ]}>
@@ -83,6 +90,7 @@ function AuthButton({
 }
 
 export function LoginScreen({ navigation }: LoginProps) {
+  const { colors } = useTheme();
   const login = useAuthStore((state) => state.login);
   const status = useAuthStore((state) => state.status);
   const error = useAuthStore((state) => state.error);
@@ -96,9 +104,9 @@ export function LoginScreen({ navigation }: LoginProps) {
 
   return (
     <AuthLayout>
-      <Text style={styles.eyebrow}>VOTRE CARNET DE CUISINE</Text>
-      <Text style={styles.title}>Bienvenue sur CookNote</Text>
-      <Text style={styles.subtitle}>
+      <Text style={[styles.eyebrow, { color: colors.primary }]}>VOTRE CARNET DE CUISINE</Text>
+      <Text style={[styles.title, { color: colors.text }]}>Bienvenue sur CookNote</Text>
+      <Text style={[styles.subtitle, { color: colors.muted }]}>
         Retrouvez vos recettes et vos idées de repas.
       </Text>
       <View style={styles.form}>
@@ -124,11 +132,11 @@ export function LoginScreen({ navigation }: LoginProps) {
           accessibilityRole="button"
           onPress={() => setPasswordVisible((visible) => !visible)}
           style={styles.visibilityButton}>
-          <Text style={styles.linkText}>
+          <Text style={[styles.linkText, { color: colors.primary }]}>
             {passwordVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
           </Text>
         </Pressable>
-        {error ? <Text style={styles.formError}>{error}</Text> : null}
+        {error ? <Text style={[styles.formError, { color: colors.danger }]}>{error}</Text> : null}
         <AuthButton
           title="Se connecter"
           onPress={submit}
@@ -136,8 +144,8 @@ export function LoginScreen({ navigation }: LoginProps) {
         />
       </View>
       <Pressable onPress={() => navigation.navigate('Register')}>
-        <Text style={styles.footerText}>
-          Pas encore de compte ? <Text style={styles.linkText}>Créer un compte</Text>
+        <Text style={[styles.footerText, { color: colors.muted }]}>
+          Pas encore de compte ? <Text style={[styles.linkText, { color: colors.primary }]}>Créer un compte</Text>
         </Text>
       </Pressable>
     </AuthLayout>
@@ -149,6 +157,7 @@ type RegisterErrors = Partial<
 >;
 
 export function RegisterScreen({ navigation }: RegisterProps) {
+  const { colors } = useTheme();
   const register = useAuthStore((state) => state.register);
   const status = useAuthStore((state) => state.status);
   const storeError = useAuthStore((state) => state.error);
@@ -190,9 +199,9 @@ export function RegisterScreen({ navigation }: RegisterProps) {
 
   return (
     <AuthLayout>
-      <Text style={styles.eyebrow}>COMMENCEZ VOTRE CARNET</Text>
-      <Text style={styles.title}>Créer un compte</Text>
-      <Text style={styles.subtitle}>Vos données restent sur cet appareil.</Text>
+      <Text style={[styles.eyebrow, { color: colors.primary }]}>COMMENCEZ VOTRE CARNET</Text>
+      <Text style={[styles.title, { color: colors.text }]}>Créer un compte</Text>
+      <Text style={[styles.subtitle, { color: colors.muted }]}>Vos données restent sur cet appareil.</Text>
       <View style={styles.form}>
         <AuthField
           label="Nom"
@@ -228,7 +237,7 @@ export function RegisterScreen({ navigation }: RegisterProps) {
             accessibilityRole="button"
             onPress={() => setPasswordVisible((visible) => !visible)}
             style={styles.visibilityButton}>
-            <Text style={styles.linkText}>
+            <Text style={[styles.linkText, { color: colors.primary }]}>
               {passwordVisible ? 'Masquer les mots de passe' : 'Afficher les mots de passe'}
             </Text>
           </Pressable>
@@ -244,7 +253,7 @@ export function RegisterScreen({ navigation }: RegisterProps) {
           error={errors.confirmation}
         />
         {storeError && !errors.email ? (
-          <Text style={styles.formError}>{storeError}</Text>
+          <Text style={[styles.formError, { color: colors.danger }]}>{storeError}</Text>
         ) : null}
         <AuthButton
           title="Créer mon compte"
@@ -253,8 +262,8 @@ export function RegisterScreen({ navigation }: RegisterProps) {
         />
       </View>
       <Pressable onPress={() => navigation.navigate('Login')}>
-        <Text style={styles.footerText}>
-          Vous avez déjà un compte ? <Text style={styles.linkText}>Se connecter</Text>
+        <Text style={[styles.footerText, { color: colors.muted }]}>
+          Vous avez déjà un compte ? <Text style={[styles.linkText, { color: colors.primary }]}>Se connecter</Text>
         </Text>
       </Pressable>
     </AuthLayout>
@@ -262,15 +271,16 @@ export function RegisterScreen({ navigation }: RegisterProps) {
 }
 
 function AuthLayout({ children }: { children: ReactNode }) {
+  const { colors } = useTheme();
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <KeyboardAvoidingView
         style={styles.keyboardArea}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled">
-          <View style={styles.card}>{children}</View>
+          <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>{children}</View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

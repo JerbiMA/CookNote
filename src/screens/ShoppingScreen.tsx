@@ -1,17 +1,24 @@
 import { useMemo } from 'react';
-import { Alert, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, SectionList, StyleSheet, View } from 'react-native';
+import { useShallow } from 'zustand/react/shallow';
+import { AppText } from '@/components/atoms/AppText';
+import { AppLayout } from '@/components/templates/AppLayout';
 import { useAuthStore } from '@/store/useAuthStore';
 import { getShoppingSummary, useShoppingStore } from '@/store/useShoppingStore';
 import type { ShoppingItem } from '@/types/shopping';
+import { useTheme } from '@/theme/ThemeProvider';
 
 const EMPTY_ITEMS: ShoppingItem[] = [];
 
 export function ShoppingScreen() {
+  const { colors } = useTheme();
   const userId = useAuthStore((state) => state.currentUserId);
-  const items = useShoppingStore((state) => userId === null ? EMPTY_ITEMS : state.itemsByUser[userId] ?? EMPTY_ITEMS);
-  const toggleItem = useShoppingStore((state) => state.toggleItem);
-  const removeChecked = useShoppingStore((state) => state.removeChecked);
-  const clear = useShoppingStore((state) => state.clear);
+  const { items, toggleItem, removeChecked, clear } = useShoppingStore(useShallow((state) => ({
+    items: userId === null ? EMPTY_ITEMS : state.itemsByUser[userId] ?? EMPTY_ITEMS,
+    toggleItem: state.toggleItem,
+    removeChecked: state.removeChecked,
+    clear: state.clear,
+  })));
   const summary = useMemo(() => getShoppingSummary(items), [items]);
   const sections = useMemo(() => {
     const grouped: Record<string, ShoppingItem[]> = {};
@@ -20,7 +27,7 @@ export function ShoppingScreen() {
       group.push(item);
       grouped[item.recipeId] = group;
     }
-    return Object.values(grouped).map((data) => ({ title: data[0]?.recipeTitle ?? '', data }));
+    return Object.entries(grouped).map(([, data]) => ({ title: data[0]?.recipeTitle ?? '', data }));
   }, [items]);
 
   const confirmClear = () => Alert.alert('Vider les courses ?', 'Tous les articles seront supprimés.', [
@@ -28,23 +35,38 @@ export function ShoppingScreen() {
     { text: 'Tout vider', style: 'destructive', onPress: () => { if (userId) clear(userId); } },
   ]);
 
-  return <View style={styles.page}>
-    <Text style={styles.title}>Courses</Text>
-    <Text style={styles.count}>{summary.purchased} / {summary.total} articles achetés</Text>
+  return <AppLayout title="Courses" contentStyle={styles.layout}>
+    <AppText tone="muted" style={styles.count}>{summary.purchased} / {summary.total} articles achetés</AppText>
     {items.length > 0 ? <View style={styles.actions}>
-      <Pressable onPress={() => { if (userId) removeChecked(userId); }}><Text style={styles.action}>Supprimer les cochés</Text></Pressable>
-      <Pressable onPress={confirmClear}><Text style={styles.danger}>Tout vider</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={() => { if (userId) removeChecked(userId); }}><AppText style={[styles.action, { color: colors.primary }]}>Supprimer les cochés</AppText></Pressable>
+      <Pressable accessibilityRole="button" onPress={confirmClear}><AppText style={[styles.danger, { color: colors.danger }]}>Tout vider</AppText></Pressable>
     </View> : null}
     <SectionList sections={sections} keyExtractor={(item) => item.id}
       contentContainerStyle={items.length === 0 ? styles.emptyContainer : styles.list}
-      ListEmptyComponent={<Text style={styles.empty}>Votre liste est vide. Ajoutez les ingrédients depuis une recette.</Text>}
-      renderSectionHeader={({ section }) => <Text style={styles.section}>{section.title}</Text>}
+      ListEmptyComponent={<AppText tone="muted" style={styles.empty}>Votre liste est vide. Ajoutez les ingrédients depuis une recette.</AppText>}
+      renderSectionHeader={({ section }) => <AppText style={styles.section}>{section.title}</AppText>}
       renderItem={({ item }) => <Pressable onPress={() => { if (userId) toggleItem(userId, item.id); }} style={styles.item}>
-        <Text style={[styles.check, item.checked && styles.checked]}>{item.checked ? '✓' : '○'}</Text>
-        <Text style={[styles.name, item.checked && styles.strike]}>{item.ingredientName}</Text>
-        <Text style={styles.quantity}>{item.quantity} {item.unit}</Text>
+        <AppText style={[styles.check, item.checked && styles.checked]}>{item.checked ? '✓' : '○'}</AppText>
+        <AppText style={[styles.name, item.checked && styles.strike]}>{item.ingredientName}</AppText>
+        <AppText tone="muted" style={styles.quantity}>{item.quantity} {item.unit}</AppText>
       </Pressable>} />
-  </View>;
+  </AppLayout>;
 }
 
-const styles = StyleSheet.create({ page: { flex: 1, backgroundColor: '#fffaf1', padding: 18 }, title: { color: '#263526', fontSize: 28, fontWeight: '700' }, count: { color: '#667264', marginTop: 5 }, actions: { flexDirection: 'row', justifyContent: 'space-between', marginVertical: 16 }, action: { color: '#42653a', fontWeight: '700' }, danger: { color: '#a63b2d', fontWeight: '700' }, list: { paddingBottom: 20 }, emptyContainer: { flexGrow: 1, justifyContent: 'center' }, empty: { color: '#667264', fontSize: 16, textAlign: 'center', padding: 24 }, section: { color: '#263526', fontSize: 17, fontWeight: '700', marginTop: 16, marginBottom: 8 }, item: { alignItems: 'center', backgroundColor: '#fff', borderRadius: 12, flexDirection: 'row', marginBottom: 7, padding: 13 }, check: { color: '#55764c', fontSize: 19, marginRight: 10 }, checked: { color: '#55764c' }, name: { color: '#344234', flex: 1, fontSize: 15 }, strike: { textDecorationLine: 'line-through', color: '#829080' }, quantity: { color: '#667264', fontSize: 13 } });
+const styles = StyleSheet.create({
+  layout: { padding: 18 },
+  count: { marginBottom: 6 },
+  actions: { flexDirection: 'row', justifyContent: 'space-between', marginVertical: 16 },
+  action: { fontWeight: '700' },
+  danger: { fontWeight: '700' },
+  list: { paddingBottom: 20 },
+  emptyContainer: { flexGrow: 1, justifyContent: 'center' },
+  empty: { fontSize: 16, padding: 24, textAlign: 'center' },
+  section: { fontSize: 17, fontWeight: '700', marginBottom: 8, marginTop: 16 },
+  item: { alignItems: 'center', backgroundColor: '#ffffff', borderRadius: 12, flexDirection: 'row', marginBottom: 7, padding: 13 },
+  check: { fontSize: 19, marginRight: 10 },
+  checked: { color: '#55764c' },
+  name: { flex: 1, fontSize: 15 },
+  strike: { textDecorationLine: 'line-through' },
+  quantity: { fontSize: 13 },
+});
