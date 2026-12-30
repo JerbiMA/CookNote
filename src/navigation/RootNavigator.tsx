@@ -9,6 +9,10 @@ import { DiscoverNavigator } from '@/navigation/DiscoverNavigator';
 import { MyRecipesNavigator } from '@/navigation/MyRecipesNavigator';
 import { JournalNavigator } from '@/navigation/JournalNavigator';
 import { ShoppingScreen } from '@/screens/ShoppingScreen';
+<<<<<<< HEAD
+=======
+import { MyRecipesScreen } from '@/screens/MyRecipesScreen';
+>>>>>>> origin/main
 import { ProfileScreen } from '@/screens/ProfileScreen';
 import { ProfileHeaderButton } from '@/components/ProfileHeaderButton';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -28,6 +32,7 @@ const RootStack = createNativeStackNavigator<RootStackParamList>();
 const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 const Tabs = createBottomTabNavigator<AppTabsParamList>();
 
+<<<<<<< HEAD
 function persistedStoresHydrated(): boolean {
   return (
     useAuthStore.persist.hasHydrated() &&
@@ -59,6 +64,8 @@ function useAllStoresHydrated(): boolean {
   return hydrated;
 }
 
+=======
+>>>>>>> origin/main
 const tabIcons: Record<keyof AppTabsParamList, string> = {
   Discover: '\u{1F50E}',
   MyRecipes: '\u2661',
@@ -126,6 +133,7 @@ export function RootNavigator() {
     (state) => currentUserId !== null && state.accounts[currentUserId] !== undefined,
   );
   const mode = useTheme().mode;
+<<<<<<< HEAD
 
   useEffect(() => {
     if (hasHydrated) {
@@ -134,6 +142,8 @@ export function RootNavigator() {
       });
     }
   }, [hasHydrated]);
+=======
+>>>>>>> origin/main
 
   if (!hasHydrated) {
     return <HydrationScreen />;

@@ -1,0 +1,3 @@
+C:/Users/Mega Pc/Desktop/work/CookNote/android/.cxx-barcode-scanner/RelWithDebInfo/2p4v5e5h/arm64-v8a/CMakeFiles/VisionCameraBarcodeScanner.dir
+C:/Users/Mega Pc/Desktop/work/CookNote/android/.cxx-barcode-scanner/RelWithDebInfo/2p4v5e5h/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/Mega Pc/Desktop/work/CookNote/android/.cxx-barcode-scanner/RelWithDebInfo/2p4v5e5h/arm64-v8a/CMakeFiles/rebuild_cache.dir

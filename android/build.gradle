@@ -30,6 +30,7 @@ subprojects { subproject ->
         }
     }
 }
+<<<<<<< HEAD
 
 subprojects {
     plugins.withId("com.android.library") {
@@ -38,3 +39,5 @@ subprojects {
         }
     }
 }
+=======
+>>>>>>> origin/main

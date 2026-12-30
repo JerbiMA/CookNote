@@ -1,0 +1,1 @@
+C:\Users\Mega Pc\Desktop\work\CookNote\node_modules\react-native-vision-camera-barcode-scanner\android\CMakeLists.txt

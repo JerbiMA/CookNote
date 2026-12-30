@@ -1,0 +1,19 @@
+# ninja log v5
+4	3986	8200237051032992	CMakeFiles/VisionCameraBarcodeScanner.dir/src/main/cpp/cpp-adapter.cpp.o	eb7d572802334d04
+64	8261	8200237093872936	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/c++/JHybridBarcodeSpec.cpp.o	8e3075f604f0812c
+16	8993	8200237101232959	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/VisionCameraBarcodeScannerOnLoad.cpp.o	ab135ba526deb472
+38	9299	8200237104112959	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/shared/c++/HybridBarcodeSpec.cpp.o	1f0d5f071e516ce5
+50	9886	8200237110072955	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/shared/c++/HybridBarcodeScannerFactorySpec.cpp.o	7811f9a898d80590
+93	10164	8200237112892972	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/c++/JHybridBarcodeScannerFactorySpec.cpp.o	7355a5630cc4e84d
+78	10419	8200237115532900	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/c++/JHybridBarcodeScannerSpec.cpp.o	24d339c0b21dd466
+27	10576	8200237117032921	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/shared/c++/HybridBarcodeScannerSpec.cpp.o	2bfa53f5b86145b3
+10577	10986	8200237121162922	C:/Users/Mega Pc/Desktop/work/CookNote/node_modules/react-native-vision-camera-barcode-scanner/android/build/intermediates/cxx/RelWithDebInfo/2p4v5e5h/obj/arm64-v8a/libVisionCameraBarcodeScanner.so	33b8ab778c179ee4
+32	4103	8200241384412733	CMakeFiles/VisionCameraBarcodeScanner.dir/src/main/cpp/cpp-adapter.cpp.o	eb7d572802334d04
+77	8587	8200241428912777	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/c++/JHybridBarcodeSpec.cpp.o	8e3075f604f0812c
+20	9384	8200241437112720	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/VisionCameraBarcodeScannerOnLoad.cpp.o	ab135ba526deb472
+42	9698	8200241440122668	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/shared/c++/HybridBarcodeSpec.cpp.o	1f0d5f071e516ce5
+52	10148	8200241444622739	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/shared/c++/HybridBarcodeScannerFactorySpec.cpp.o	7811f9a898d80590
+106	10500	8200241448242704	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/c++/JHybridBarcodeScannerFactorySpec.cpp.o	7355a5630cc4e84d
+90	10665	8200241449962664	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/android/c++/JHybridBarcodeScannerSpec.cpp.o	24d339c0b21dd466
+64	10827	8200241451452682	CMakeFiles/VisionCameraBarcodeScanner.dir/f56310fde1cc3245dff7e9b68419942f/nitrogen/generated/shared/c++/HybridBarcodeScannerSpec.cpp.o	2bfa53f5b86145b3
+10827	11132	8200241454592702	C:/Users/Mega Pc/Desktop/work/CookNote/node_modules/react-native-vision-camera-barcode-scanner/android/build/intermediates/cxx/RelWithDebInfo/2p4v5e5h/obj/arm64-v8a/libVisionCameraBarcodeScanner.so	33b8ab778c179ee4
