@@ -31,8 +31,8 @@ local.properties
 *.iml
 *.hprof
 .cxx/
+.cxx-barcode-scanner/
 *.keystore
-!debug.keystore
 .kotlin/
 
 # node.js

@@ -42,11 +42,15 @@ jest.mock('@dr.pogodin/react-native-fs', () => ({
 }));
 
 jest.mock('react-native-vision-camera', () => ({
+  Camera: 'Camera',
   useCameraDevice: () => ({ id: 'back-camera' }),
   useCameraPermission: () => ({
     hasPermission: true,
     canRequestPermission: false,
     requestPermission: jest.fn(() => Promise.resolve(true)),
+  }),
+  usePhotoOutput: () => ({
+    capturePhotoToFile: jest.fn(() => Promise.resolve({ filePath: '/mock-camera/photo.jpg' })),
   }),
 }));
 
@@ -54,9 +58,14 @@ jest.mock('react-native-vision-camera-barcode-scanner', () => ({
   CodeScanner: 'CodeScanner',
 }));
 
+jest.mock('react-native-bootsplash', () => ({
+  hide: jest.fn(() => Promise.resolve()),
+}));
+
 jest.mock('@react-navigation/native', () => {
   return {
     NavigationContainer: ({ children }) => children,
+    useIsFocused: () => true,
   };
 });
 

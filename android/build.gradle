@@ -30,3 +30,14 @@ subprojects { subproject ->
         }
     }
 }
+<<<<<<< HEAD
+
+subprojects {
+    plugins.withId("com.android.library") {
+        androidComponents {
+            finalizeDsl { ext -> ext.compileSdk = rootProject.ext.compileSdkVersion }
+        }
+    }
+}
+=======
+>>>>>>> origin/main
